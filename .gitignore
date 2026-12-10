@@ -1,0 +1,17 @@
+# python/django
+env/
+venv/
+.venv/
+__pycache__/
+__pycache__
+*.pyc[cod]
+.env
+db.sqlite3
+
+# react/node
+node_modules/
+dist/
+.env.local
+
+# general
+.DS_Store__pycache__/

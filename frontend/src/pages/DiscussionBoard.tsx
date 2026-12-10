@@ -17,38 +17,38 @@ import {
 } from '../api'
 import './DiscussionBoard.css'
 
-interface Post {
-    id: string
-    author: string
-    text: string
-    tags: string[]
-}
+// interface Post {
+//     id: string
+//     author: string
+//     text: string
+//     tags: string[]
+// }
 
-const TAG_COLORS: Record<string, string> = {
-    Barcelona: '#e07a9e',
-    Tokyo: '#5cb8d1',
-    Finances: '#f5a623',
-    Visa: '#9b7fd4',
-    Packing: '#6fbf73',
-    Tips: '#4a90d9',
-    General: '#9aa5ad',
-}
-const FALLBACK_TAG_COLORS = ['#3d6d87', '#f5d976', '#7fb8d9', '#c3799c', '#6fbf73']
+// const TAG_COLORS: Record<string, string> = {
+//     Barcelona: '#e07a9e',
+//     Tokyo: '#5cb8d1',
+//     Finances: '#f5a623',
+//     Visa: '#9b7fd4',
+//     Packing: '#6fbf73',
+//     Tips: '#4a90d9',
+//     General: '#9aa5ad',
+// }
+// const FALLBACK_TAG_COLORS = ['#3d6d87', '#f5d976', '#7fb8d9', '#c3799c', '#6fbf73']
 
-function getTagColor(tag: string, index: number): string {
-    return TAG_COLORS[tag] ?? FALLBACK_TAG_COLORS[index % FALLBACK_TAG_COLORS.length]
-}
+// function getTagColor(tag: string, index: number): string {
+//     return TAG_COLORS[tag] ?? FALLBACK_TAG_COLORS[index % FALLBACK_TAG_COLORS.length]
+// }
 
-function getFirstName(): string {
-    const saved = localStorage.getItem('profile')
-    if (!saved) return 'You'
-    try {
-        const profile = JSON.parse(saved)
-        return profile.firstName || 'You'
-    } catch {
-        return 'You'
-    }
-}
+// function getFirstName(): string {
+//     const saved = localStorage.getItem('profile')
+//     if (!saved) return 'You'
+//     try {
+//         const profile = JSON.parse(saved)
+//         return profile.firstName || 'You'
+//     } catch {
+//         return 'You'
+//     }
+// }
 
 export default function DiscussionBoard() {
     const [posts, setPosts] = useState<DiscussionPostResponse[]>([])

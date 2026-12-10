@@ -33,7 +33,7 @@ export default function Dashboard() {
 
     useEffect(() => {
         getProfile()
-            .then((data) => setProfile(data))
+            .then((data: StudentProfileResponse) => setProfile(data))
             .catch(() => {
                 // If user hasn't created a profile yet, leave profile as null
             })

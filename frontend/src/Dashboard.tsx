@@ -6,7 +6,7 @@
 
 import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router'
-import { clearTokens, getProfile, type StudentProfileResponse } from '../api'
+import { clearTokens, getProfile, type StudentProfileResponse } from './api'
 import './Dashboard.css'
 
 const mockProfile = {

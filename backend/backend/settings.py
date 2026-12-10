@@ -170,6 +170,7 @@ CORS_ALLOW_CREDENTIALS = True
 # Config for local adjust when in production
 CORS_ALLOWED_ORIGINS = [
     "http://localhost:5173",
+    "https://cs333-final.onrender.com"
 ]
 
 # Custom account AUTH model

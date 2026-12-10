@@ -64,8 +64,26 @@ jobs:
     if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
     runs-on: ubuntu-latest
     steps:
-      - name: Trigger Deployment Hook
+      - name: Trigger Render Deployment Hooks
         env:
-          DEPLOY_HOOK_URL: ${{ secrets.DEPLOY_HOOK_URL }}
+          RENDER_WEB_DEPLOY_HOOK: ${{ secrets.RENDER_WEB_DEPLOY_HOOK }}
+          RENDER_STATIC_DEPLOY_HOOK: ${{ secrets.RENDER_STATIC_DEPLOY_HOOK }}
         run: |
-          curl -fsSL -X POST "$DEPLOY_HOOK_URL"
+          triggered=0
+
+          if [ -n "$RENDER_WEB_DEPLOY_HOOK" ]; then
+            echo "Triggering Django Web Service deploy hook..."
+            curl -fsSL -X POST "$RENDER_WEB_DEPLOY_HOOK"
+            triggered=1
+          fi
+
+          if [ -n "$RENDER_STATIC_DEPLOY_HOOK" ]; then
+            echo "Triggering React Static Site deploy hook..."
+            curl -fsSL -X POST "$RENDER_STATIC_DEPLOY_HOOK"
+            triggered=1
+          fi
+
+          if [ "$triggered" -eq 0 ]; then
+            echo "No Render deploy hook secrets configured (RENDER_WEB_DEPLOY_HOOK / RENDER_STATIC_DEPLOY_HOOK)."
+            exit 1
+          fi
